@@ -1,5 +1,8 @@
 """Fonctions de calcul et de gestion des notes."""
 
+import json
+import os
+
 
 def ajouter_note(notes, matiere, note, coefficient=1.0):
     """Ajoute une note sur 20 à la liste."""
@@ -27,3 +30,17 @@ def moyennes_par_matiere(notes):
     for n in notes:
         groupes.setdefault(n["matiere"], []).append(n)
     return {matiere: moyenne(liste) for matiere, liste in groupes.items()}
+
+
+def sauvegarder(notes, chemin):
+    """Enregistre les notes dans un fichier JSON."""
+    with open(chemin, "w", encoding="utf-8") as fichier:
+        json.dump(notes, fichier, ensure_ascii=False, indent=2)
+
+
+def charger(chemin):
+    """Charge les notes, ou retourne une liste vide si le fichier n'existe pas."""
+    if not os.path.exists(chemin):
+        return []
+    with open(chemin, encoding="utf-8") as fichier:
+        return json.load(fichier)

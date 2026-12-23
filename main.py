@@ -1,6 +1,9 @@
 """Point d'entrée du gestionnaire de notes."""
 
-from fonctions import ajouter_note, moyenne, moyennes_par_matiere
+from fonctions import (ajouter_note, charger, moyenne, moyennes_par_matiere,
+                       sauvegarder)
+
+FICHIER = "notes.json"
 
 
 def lire_nombre(message, defaut=None):
@@ -32,12 +35,13 @@ def afficher_moyennes(notes):
 
 
 def main():
-    notes = []
+    notes = charger(FICHIER)
     while True:
         print("\n1. Ajouter une note\n2. Voir les moyennes\n0. Quitter")
         choix = input("Votre choix : ").strip()
         if choix == "1":
             saisir_note(notes)
+            sauvegarder(notes, FICHIER)
         elif choix == "2":
             afficher_moyennes(notes)
         elif choix == "0":
