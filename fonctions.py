@@ -44,3 +44,10 @@ def charger(chemin):
         return []
     with open(chemin, encoding="utf-8") as fichier:
         return json.load(fichier)
+
+
+def supprimer_note(notes, numero):
+    """Supprime la note numéro `numero` (à partir de 1) et la retourne."""
+    if not 1 <= numero <= len(notes):
+        raise ValueError("Numéro de note inexistant.")
+    return notes.pop(numero - 1)
