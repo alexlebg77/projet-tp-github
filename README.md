@@ -1,4 +1,4 @@
-# Gestionnaire de notes
+﻿# Gestionnaire de notes
 
 ## Contexte
 Projet réalisé dans le cadre d'une activité sur la gestion de versions avec Git et GitHub.
@@ -21,10 +21,11 @@ Projet réalisé dans le cadre d'une activité sur la gestion de versions avec G
 
 ## Utilisation
 ```bash
-python main.py
+python src/main.py
 ```
 
 ## Tests
 ```bash
-python -m unittest
+python -m unittest discover -s src
 ```
+
